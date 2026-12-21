@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiujiuyin China Customer QA — Proposed Test Flow</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif);background:var(--background, light-dark(#f6f5ef,#101613));color:var(--foreground, light-dark(#17211b,#edf3ee));line-height:1.32}
+.page{max-width:1160px;margin:0 auto;padding:24px 22px 18px}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));font-weight:700;margin:0 0 6px}
+h1{font-size:29px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px;font-weight:760}
+.lede{font-size:14.6px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin:0 0 14px;max-width:970px}
+.dest{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.dest li{font-size:12.5px;font-weight:600;padding:6px 10px;border:1px solid var(--border, light-dark(#d6ddd7,#33433c));border-radius:999px;background:var(--card, light-dark(#ffffff,#17201c))}
+.flow{display:flex;flex-direction:column;gap:11px}
+.band{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:stretch}
+.band-label{font-size:11.5px;line-height:1.15;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:var(--primary, light-dark(#0f766e,#5eead4));padding:10px 4px 10px 0;border-right:2px solid var(--border, light-dark(#d6ddd7,#33433c))}
+.row{display:flex;align-items:stretch;gap:8px;min-width:0}
+.step{flex:1 1 0;min-width:0;background:var(--card, light-dark(#ffffff,#17201c));border:1px solid var(--border, light-dark(#d6ddd7,#33433c));border-radius:14px;padding:11px 12px 10px;display:flex;flex-direction:column;gap:5px}
+.step-top{display:flex;align-items:center;gap:7px;min-width:0}
+.num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:800;background:var(--primary, light-dark(#0f766e,#5eead4));color:var(--primary-foreground, light-dark(#ffffff,#06231f))}
+h3{font-size:13.8px;line-height:1.22;margin:0;font-weight:730;letter-spacing:-.005em}
+.step p{font-size:12.1px;line-height:1.34;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin:0}
+.out{font-size:11.5px;line-height:1.28;margin-top:auto;padding-top:6px;border-top:1px dashed var(--border, light-dark(#d6ddd7,#33433c))}
+.out b{color:var(--foreground, light-dark(#17211b,#edf3ee));font-weight:650}
+.arrow{display:flex;align-items:center;justify-content:center;flex:0 0 18px;color:var(--muted-foreground, light-dark(#7b8c84,#7d958a));font-size:18px;line-height:1}
+.loop{margin:13px 0 0 128px;padding:10px 12px;border-left:3px solid var(--primary, light-dark(#0f766e,#5eead4));background:var(--accent, light-dark(#e7f1ed,#18302a));border-radius:0 10px 10px 0;font-size:12.4px;color:var(--foreground, light-dark(#17211b,#edf3ee))}
+.loop b{font-weight:730}
+.sample{margin:10px 0 0 128px;border:1px solid var(--border, light-dark(#d6ddd7,#33433c));border-radius:10px;background:var(--card, light-dark(#ffffff,#17201c));padding:9px 11px;font-size:11.8px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8))}
+.sample b{color:var(--foreground, light-dark(#17211b,#edf3ee))}
+.foot{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:baseline;margin:15px 0 0;padding-top:10px;border-top:1px solid var(--border, light-dark(#d6ddd7,#33433c));font-size:11.7px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8))}
+.foot strong{color:var(--foreground, light-dark(#17211b,#edf3ee));font-weight:700}
+.note{font-size:11px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin-top:7px}
+@media (max-width:760px){
+  .page{padding:17px 13px}
+  h1{font-size:23px}
+  .band{grid-template-columns:1fr;gap:4px}
+  .band-label{border-right:0;border-bottom:1px solid var(--border, light-dark(#d6ddd7,#33433c));padding:4px 0 6px}
+  .row{flex-direction:column}
+  .arrow{flex-basis:14px;transform:rotate(90deg);font-size:17px}
+  .loop,.sample{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">Proposed test flow · Jiujiuyin China launch QA</p>
+  <h1>From a real Chinese customer visit to a decision-ready launch report</h1>
+  <p class="lede">A 4–5 hour test on phone and desktop, written in English, focused on what would make a mainland Chinese customer hesitate, misunderstand, or love the experience.</p>
+  <ul class="dest">
+    <li>4–5 hours</li>
+    <li>Phone + desktop</li>
+    <li>Mainland China test</li>
+    <li>Detailed English report</li>
+  </ul>
+
+  <section class="flow" aria-label="Proposed China customer QA flow">
+    <div class="band">
+      <div class="band-label">Phase 1<br>Enter as a local customer</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">1</span><h3>Open on phone and desktop</h3></div>
+          <p>Visit the site as a first-time mainland China customer on both a smartphone and a computer. Record load speed, layout, login and anything blocked or slow.</p>
+          <div class="out"><b>Output:</b> device/network baseline notes with timestamps and screenshots.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">2</span><h3>Create and listen to free songs</h3></div>
+          <p>Create songs on both devices for real gifting moments. Listen with a Chinese ear for wording, pronunciation, tone, musical quality and whether the result feels personal.</p>
+          <div class="out"><b>Output:</b> song test log with examples and honest reactions.</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="band-label">Phase 2<br>Judge the China fit</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">3</span><h3>Review pricing and checkout</h3></div>
+          <p>Move through discovery, plans and payment options. Flag trust gaps, confusing copy, missing local payment expectations and anything that feels too Western.</p>
+          <div class="out"><b>Output:</b> conversion and payment friction issues with suggested fixes.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">4</span><h3>Check ads and ad copy</h3></div>
+          <p>Review the supplied ads and copy for China. Mark wording that sounds machine-translated, overly formal, unnatural to young Chinese buyers or culturally off.</p>
+          <div class="out"><b>Output:</b> line-by-line copy notes with alternative Chinese wording.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">5</span><h3>Review emails and messages</h3></div>
+          <p>Sign up for emails and messages where prompted, then review sender name, timing, Chinese tone, clarity and likelihood of a real customer opening or acting.</p>
+          <div class="out"><b>Output:</b> message-flow review with specific message-level issues.</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="band-label">Phase 3<br>Deliver the report</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">6</span><h3>Map China gifting occasions</h3></div>
+          <p>Build a practical calendar of the gifting moments that matter in China, from birthdays and graduations to weddings and major festivals, and note where the product fits.</p>
+          <div class="out"><b>Output:</b> China gifting calendar with priority occasions.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">7</span><h3>Prioritise and write the report</h3></div>
+          <p>Turn all observations into a detailed English report: location, observation, why it matters to a Chinese customer, and a concrete fix. Mark safety, trust and revenue issues first.</p>
+          <div class="out"><b>Output:</b> full review in English + summary of highest-impact fixes.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="loop"><b>Verification loop:</b> anything that looks wrong on one device is checked on the other and recorded with exact page/time; opinions are tied to observed evidence, not generic “China feedback”.</div>
+  <div class="sample"><b>Report format preview:</b> Where &amp; when · What I observed · Why a Chinese customer cares · Suggested fix · Priority (High / Medium / Low).</div>
+
+  <div class="foot">
+    <span><strong>Relevant background:</strong></span>
+    <span>Native Mandarin speaker in mainland China</span>
+    <span>English TEM-8, fluent written English</span>
+    <span>12 years in games, localization &amp; overseas publishing</span>
+    <span>4 years cross-border e-commerce</span>
+    <span>Mainland China mobile number · SMS + WeChat</span>
+    <span>Phone screen recording + Windows PC + Google Drive via VPN</span>
+  </div>
+  <p class="note">Prepared by Robert Hu as a self-initiated proposed test plan from the public job post; not affiliated with Jiujiuyin. Jiujiuyin has not yet been tested; all findings will come from the actual test after hire.</p>
+</main>
+</body>
+</html>
